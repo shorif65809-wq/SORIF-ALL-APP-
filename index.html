@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>SORIF ALL APP</title>
+<style>
+:root{--bg:#080f1d;--card:#121f33;--line:#263852;--muted:#9aabc2;--green:#54e0a2;--blue:#68a7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172b49 0,#0b1424 48%,#080f1d 100%);color:#f4f7fc;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+header{max-width:1100px;margin:auto;padding:28px 20px 12px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--green),var(--blue));display:grid;place-items:center;color:#071526;font-weight:950;font-size:19px;box-shadow:0 8px 30px #54e0a233}
+h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.4px}.tag{color:var(--muted);font-size:13px;margin-top:3px}
+.adminBtn{border:1px solid #38516f;background:#14243a;color:#eaf2ff;border-radius:12px;padding:10px 15px;font-weight:700;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:25px 20px 60px}.hero{text-align:center;padding:35px 12px 28px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h2{font-size:clamp(28px,6vw,46px);line-height:1.1;margin:12px 0}.hero p{color:var(--muted);margin:0 auto;max-width:560px}
+.searchwrap{max-width:650px;margin:24px auto 0;display:flex;gap:9px;background:#111e31;padding:7px;border:1px solid var(--line);border-radius:15px}
+input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:10px 12px;font-size:15px}.searchwrap button,.download{border:0;background:var(--green);color:#052016;border-radius:10px;padding:11px 17px;font-weight:800;cursor:pointer}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:20px 0 15px}.sectionhead h3{font-size:20px;margin:0}.sectionhead span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.app{background:linear-gradient(155deg,#14243a,#101b2d);border:1px solid var(--line);border-radius:17px;padding:16px;min-height:176px;display:flex;flex-direction:column;transition:.18s}
+.app:hover{transform:translateY(-2px);border-color:#45698f}.appTop{display:flex;align-items:center;gap:12px}.appIcon{width:48px;height:48px;border-radius:14px;background:#203955;display:grid;place-items:center;font-size:22px}.app h4{margin:0;font-size:16px}.app small{color:var(--muted)}.app p{color:#a9b8cc;font-size:13px;margin:13px 0 15px;flex:1}.download{width:100%;background:#243a52;color:#dceaff;border:1px solid #385573}.download:disabled{opacity:.65;cursor:default}
+.empty{grid-column:1/-1;text-align:center;padding:28px;color:var(--muted);border:1px dashed #354963;border-radius:15px}
+.note{margin-top:22px;padding:13px 15px;border-radius:13px;background:#10253a;border:1px solid #244565;color:#b9cce3;font-size:13px}
+footer{text-align:center;color:#788ba5;padding:28px 15px;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#030914cc;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.modalbox{width:min(420px,100%);background:#132139;border:1px solid #38516f;border-radius:18px;padding:22px}.modalbox h3{margin:0 0 7px}.modalbox p{color:var(--muted);font-size:13px}.modalbox input{display:block;width:100%;background:#0a1525;border:1px solid var(--line);border-radius:10px;margin:14px 0}.modalactions{display:flex;gap:9px}.modalactions button{flex:1;border-radius:10px;padding:11px;border:0;font-weight:700;cursor:pointer}.cancel{background:#263852;color:#e6efff}.submit{background:var(--green);color:#052016}
+@media(max-width:500px){header{padding:20px 15px}.adminBtn{padding:9px 11px;font-size:12px}.searchwrap button{padding:10px 12px}.sectionhead{align-items:start;flex-direction:column}}
+a.download{display:block;text-align:center;text-decoration:none}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:9px 0;font-size:14px}.row button{border:1px solid #7a3340;background:transparent;color:#ff8a9b;border-radius:8px;padding:6px 10px;cursor:pointer}.err{color:#ff8a9b;min-height:18px}.alist{max-height:30vh;overflow:auto}</style></head>
+<body>
+<header>
+ <div class="brand"><div class="logo">SA</div><div><h1>SORIF ALL APP</h1><div class="tag">Your app library</div></div></div>
+ <button class="adminBtn" id="adminOpen">Admin Login</button>
+</header>
+<main>
+ <section class="hero">
+  <div class="eyebrow">WELCOME TO SORIF ALL APP</div>
+  <h2>Find your apps.<br>Download with ease.</h2>
+  <p>Explore the app collection and find the APK you need.</p>
+  <div class="searchwrap"><input id="search" type="search" placeholder="Search apps..." aria-label="Search apps"><button id="searchBtn">Search</button></div>
+ </section>
+ <div class="sectionhead"><h3>Available Apps</h3><span id="count">30 app slots</span></div>
+ <section class="grid" id="grid"></section>
+</main>
+<footer>© <span id="year"></span> SORIF ALL APP</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modalbox" id="mb"></div></div>
+<script>
+const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let apps=[],pw='';try{pw=sessionStorage.getItem('pw')||''}catch(e){}
+async function api(p,o={}){const r=await fetch(p,{...o,headers:{'x-admin':pw,'content-type':'application/json'}});const d=await r.json().catch(()=>null);if(!d)throw new Error('Server is not connected yet');if(!r.ok)throw new Error(d.error||'Something went wrong');return d}
+const card=a=>`<article class="app"><div class="appTop"><div class="appIcon">📦</div><div><h4>${esc(a.name)}</h4><small>APK • ${esc(a.date)}</small></div></div><p>${esc(a.desc||'')}</p><a class="download" href="${esc(a.link)}" rel="noopener">Download</a></article>`;
+function draw(){const q=$('search').value.trim().toLowerCase();const L=apps.filter(a=>(a.name+' '+(a.desc||'')).toLowerCase().includes(q));$('grid').innerHTML=L.map(card).join('')||'<div class="empty">No apps yet.</div>';$('count').textContent=apps.length+' apps'}
+async function load(){try{apps=await api('/api/apps')}catch(e){slots(e.message);return}draw()}
+function slots(m){let h=`<div class="empty">${esc(m)}</div>`;for(let i=1;i<=30;i++)h+=`<article class="app"><div class="appTop"><div class="appIcon">📦</div><div><h4>App Slot ${String(i).padStart(2,'0')}</h4><small>APK • Waiting for upload</small></div></div><p>Your APK details will appear here after it is added by the admin.</p><button class="download" disabled>Not uploaded yet</button></article>`;$('grid').innerHTML=h;$('count').textContent='30 app slots'}
+const close=()=>$('modal').classList.remove('show'),open=h=>{$('mb').innerHTML=h;$('modal').classList.add('show')};
+function login(){open(`<h3>Admin Login</h3><input id="p" type="password" placeholder="Admin password"><div class="err" id="e"></div><div class="modalactions"><button class="cancel" onclick="close()">Close</button><button class="submit" onclick="enter()">Login</button></div>`)}
+async function enter(){pw=$('p').value;try{await api('/api/apps?login=1',{method:'POST'});try{sessionStorage.setItem('pw',pw)}catch(e){}panel()}catch(e){$('e').textContent=e.message}}
+function panel(){open(`<h3>Admin Panel</h3><input id="n" placeholder="App name"><input id="k" placeholder="APK download link (https://...)"><input id="d" placeholder="Short description (optional)"><div class="err" id="e"></div><div class="modalactions"><button class="cancel" onclick="out()">Logout</button><button class="submit" onclick="add()">Add app</button></div><h3 style="margin-top:18px">All apps (${apps.length})</h3><div class="alist">${apps.map(a=>`<div class="row"><span>${esc(a.name)}</span><button onclick="del('${esc(a.id)}')">Delete</button></div>`).join('')}</div><button class="cancel" style="width:100%;margin-top:10px;border-radius:10px;padding:11px;border:0" onclick="close()">Close</button>`)}
+async function add(){try{apps=await api('/api/apps',{method:'POST',body:JSON.stringify({name:$('n').value,link:$('k').value,desc:$('d').value})});draw();panel()}catch(e){$('e').textContent=e.message}}
+async function del(id){if(!confirm('Delete this app?'))return;try{apps=await api('/api/apps?id='+id,{method:'DELETE'});draw();panel()}catch(e){$('e').textContent=e.message}}
+function out(){pw='';try{sessionStorage.removeItem('pw')}catch(e){}close()}
+$('adminOpen').onclick=()=>pw?panel():login();
+$('modal').addEventListener('click',e=>{if(e.target.id=='modal')close()});
+$('searchBtn').onclick=draw;$('search').addEventListener('input',draw);
+$('year').textContent=new Date().getFullYear();
+load();
+</script>
+</body></html>
